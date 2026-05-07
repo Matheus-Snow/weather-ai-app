@@ -57,6 +57,7 @@ A IA recebe um prompt estruturado contendo os dados climáticos e retorna uma su
 
 1. Clone o repositório
 2. Abra o arquivo `index.html` no navegador
+3. Ou acesse https://matheus-snow.github.io/weather-ai-app/
 
 ---
 
