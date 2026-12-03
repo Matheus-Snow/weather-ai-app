@@ -1,32 +1,37 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="./styles.css">
-        <title>Previsão do Tempo</title>
-    </head>
-    <body>
-        <div class="caixa-maior">
-            <input  class="input-cidade" placeholder="Digite a cidade">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15212b">
+  <title>Previsão do Tempo | Weather AI</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./scripts.js" defer></script>
+</head>
+<body>
+  <main class="caixa-maior" aria-labelledby="titulo">
+    <header class="cabecalho">
+      <p class="eyebrow">CLIMA LOCAL, ESCOLHAS MELHORES</p>
+      <h1 id="titulo">Previsão do tempo</h1>
+      <p class="introducao">Descubra como está o tempo e o que vestir.</p>
+    </header>
 
-            <button class="botao" onclick="cliqueNoBotao()">
-                <img src="./img/lupa.png" alt="buscar" class="img-botao">
-            </button>
+    <form class="form-busca" id="form-busca" novalidate>
+      <label for="input-cidade">Cidade</label>
+      <div class="controles-busca">
+        <input class="input-cidade" id="input-cidade" name="cidade" type="search"
+          placeholder="Ex.: São Paulo" autocomplete="address-level2" maxlength="100" required>
+        <button class="botao botao-buscar" id="botao-buscar" type="submit" aria-label="Buscar clima">
+          <img src="./img/lupa.png" alt="" class="img-botao" width="24" height="24">
+        </button>
+        <button class="botao" id="botao-voz" type="button" aria-label="Buscar cidade por voz">
+          <img src="./img/microfone.png" alt="" class="img-botao" width="24" height="24">
+        </button>
+      </div>
+    </form>
 
-            <button class="botao" onclick="detectaVoz()">
-                <img src="./img/microfone.png" alt="microfone" class="img-botao">
-            </button>
-            
-            <div class="caixa-media">
-            
-            </div>
-
-        
-
-        </div>
-    </body>
-    <script src="scripts.js">
-
-    </script>
+    <p class="mensagem" id="mensagem" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section class="caixa-media" id="resultado" aria-label="Condições do tempo" aria-live="polite" aria-busy="false"></section>
+  </main>
+</body>
 </html>
