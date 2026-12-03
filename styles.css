@@ -1,104 +1,221 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #15212b;
+  color: #f5f7fa;
 }
 
 body {
-    background-image: url("https://loremflickr.com/1600/900/nature,landscape");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-    width: 100vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 18% 14%, #315365 0, transparent 42%),
+              linear-gradient(145deg, #172631 0%, #10171e 75%);
 }
 
 .caixa-maior {
-    background-color: rgba(0,0,0,0.9);
-    width: 450px;
-    padding: 20px;
-    border-radius: 20px;
+  width: min(100%, 470px);
+  padding: clamp(22px, 6vw, 36px);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 22px;
+  background: rgba(9, 14, 19, .88);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .32);
+}
+
+.cabecalho {
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #9ac9d7;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 7vw, 2rem);
+  line-height: 1.15;
+}
+
+.introducao {
+  margin: 10px 0 0;
+  color: #c0c9cf;
+  line-height: 1.5;
+}
+
+.form-busca label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.controles-busca {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
 }
 
 .input-cidade {
-    border: none;
-    outline: none;
-    border-radius: 10px;
-    padding: 10px;
-    background-color: #7c7c7c2b;
-    color: #fff;
-    font-size: 20px;
-    width: calc(100% -100px);
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #55636d;
+  border-radius: 10px;
+  padding: 12px;
+  background: #202c35;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.input-cidade::placeholder {
+  color: #b0bac1;
 }
 
 .botao {
-    padding: 10px;
-    border: none;
-    background-color: #7c7c7c2b;
-    border-radius: 50%;
-    margin-left: 8px;
-    float: right;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: 0.4s;
+  min-width: 46px;
+  min-height: 46px;
+  border: 1px solid #46535d;
+  border-radius: 12px;
+  background: #26343e;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color .18s ease, transform .18s ease;
 }
 
-.botao:hover {
-    background-color: #7c7c7c;
-    transform: scale(1.2);
+.botao:hover:not(:disabled) {
+  background: #3a4d5b;
+  transform: translateY(-1px);
 }
 
-.caixa-media{
-    margin-top: 30px;
+.img-botao {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+:focus-visible {
+  outline: 3px solid #78c6e0;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .62;
+}
+
+.mensagem {
+  min-height: 1.5em;
+  margin: 13px 0 0;
+  color: #c9d2d8;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.mensagem-erro {
+  color: #ffb4ab;
+}
+
+.mensagem-sucesso {
+  color: #a8dfbf;
+}
+
+.caixa-media {
+  margin-top: 8px;
+}
+
+.cartao-clima {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
 }
 
 .cidade {
-    font-size: 28px;
-    color: #fff;
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.descricao-clima {
+  margin: 6px 0 0;
+  color: #c0c9cf;
+  text-transform: capitalize;
 }
 
 .temp {
-    font-size: 30px;
-    color: #fff;
-    margin-top: 10px;
-    font-weight: bold;
-
+  margin: 14px 0 4px;
+  font-size: 2.2rem;
+  font-weight: 700;
 }
 
-.umidade{
-color: #fff;
+.umidade {
+  margin: 0;
+  color: #d2d9de;
 }
 
-.botao-ia{
-    border-radius: 10px;
-    width: 100%;
-    margin-top: 20px;
-    padding: 12px 20px;
-    font-size: 16px;
-    color: #fff;
-    background-color: rgb(14, 121, 252);
-    cursor: pointer;
-    transition: 0.4s;
-
+.botao-ia {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #1479dc;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s ease, transform .18s ease;
 }
 
-.botao-ia:hover {
-    background-color: rgb(4, 86, 187);
-    transform: scale(1.05);
+.botao-ia:hover:not(:disabled) {
+  background: #0e65bd;
+  transform: translateY(-1px);
 }
 
-.botao-ia:active{
-    transform: scale(0.98);
-    opacity: 0.8;
+.resposta-ia {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: #f5f7fa;
+  line-height: 1.55;
+  white-space: pre-wrap;
 }
 
-.resposta-ia{
-    color: #fff;
+@media (max-width: 420px) {
+  body {
+    padding: 16px;
+  }
 
+  .caixa-maior {
+    border-radius: 18px;
+  }
+
+  .controles-busca {
+    gap: 6px;
+  }
+
+  .botao {
+    min-width: 42px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
